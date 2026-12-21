@@ -20,7 +20,8 @@ paths:
         - Default
       summary: Retrieves replays within a 700-second window.
       description: |
-        Retrieves replays within a 700-second window, starting at `before` (inclusive).
+        Retrieves replays within a 700-second window, starting at `before`. The range is defined as `battle_at <= before` and `battle_at > before - 700`.<br>
+        To retrieve older replays, make another request with `before` set slightly earlier than the earliest `battle_at` timestamp from the previous response.<br>
         ```bash
         curl --compressed "https://wank.wavu.wiki/api/replays"
         ```
@@ -51,8 +52,9 @@ paths:
         - Default
       summary: Retrieves rated games on Wavu Wank.
       description: |
-        Retrieves the latest games in the Wavu Wank database.<br>
-        [Latest Games](https://wank.wavu.wiki/latest)
+        Retrieves the latest games in the Wavu Wank database. The range is defined as `last_seen <= before` and `last_seen > before - 700`.<br>
+        To retrieve older games, make another request with `before` set slightly earlier than the earliest `last_seen` timestamp from the previous response.<br>
+        [Latest Games](https://wank.wavu.wiki/latest)<br>
         ```bash
         curl --compressed "https://wank.wavu.wiki/api/ratings"
         ```
@@ -62,7 +64,7 @@ paths:
           required: false
           description: |
             Collects rated games before this point in time (inclusive). Unix timestamp.<br>
-            Default: Latest rating in the database
+            Default: Latest rating in the database.
           schema:
             type: integer
             format: int64
@@ -96,7 +98,6 @@ components:
           description: Game version number.
 
         p1_area_id:
-          type: integer
           $ref: '#/components/schemas/Area'
 
         p1_chara_id:
