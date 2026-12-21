@@ -3,22 +3,27 @@ openapi: 3.0.4
 
 info:
   title: Wavu Wank API
-  description: API documentation for the Tekken ranking website Wavu Wank.
+  description: API documentation for the Tekken ranking website [Wavu Wank](https://wank.wavu.wiki/).
   version: 1.0.0
-  contact:
-    name: Wavu Wank
-    url: https://wank.wavu.wiki/
 
 tags:
   - name: Default
 
+servers:
+  - url: https://wank.wavu.wiki
+    description: Wavu Wank
+    
 paths:
   /api/replays:
     get:
       tags:
         - Default
       summary: Retrieves replays within a 700-second window.
-      description: Retrieves replays within a 700-second window, starting at `before` (inclusive).
+      description: |
+        Retrieves replays within a 700-second window, starting at `before` (inclusive).
+        ```bash
+        curl --compressed "https://wank.wavu.wiki/api/replays"
+        ```
       parameters:
         - name: before
           in: query
@@ -48,6 +53,9 @@ paths:
       description: |
         Retrieves the latest games in the Wavu Wank database.<br>
         [Latest Games](https://wank.wavu.wiki/latest)
+        ```bash
+        curl --compressed "https://wank.wavu.wiki/api/ratings"
+        ```
       parameters:
         - name: before
           in: query
