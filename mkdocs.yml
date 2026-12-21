@@ -1,0 +1,11 @@
+site_name: Wavu Wank API
+theme: readthedocs
+nav:
+  - API Endpoints: index.md
+plugins:
+  - search
+  - swagger-ui-tag:
+      swagger_ui_parameters:
+        defaultModelsExpandDepth: 3
+        defaultModelExpandDepth: 3
+        defaultModelRendering: model

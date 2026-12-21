@@ -1,0 +1,358 @@
+
+openapi: 3.0.4
+
+info:
+  title: Wavu Wank API
+  description: API documentation for the Tekken ranking website Wavu Wank.
+  version: 1.0.0
+  contact:
+    name: Wavu Wank
+    url: https://wank.wavu.wiki/
+
+tags:
+  - name: Default
+
+paths:
+  /api/replays:
+    get:
+      tags:
+        - Default
+      summary: Retrieves replays within a 700-second window.
+      description: Retrieves replays within a 700-second window, starting at `before` (inclusive).
+      parameters:
+        - name: before
+          in: query
+          required: false
+          description: |
+            Collects replays before this point in time (inclusive). Unix timestamp.<br>
+            Default: Latest replay in the database.
+          schema:
+            type: integer
+            format: int64
+            example: 1706313600
+      responses:
+        '200':
+          description: Array of successfully retrieved replays.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Replay'
+      
+  /api/ratings:
+    get:
+      tags:
+        - Default
+      summary: Retrieves rated games on Wavu Wank.
+      description: |
+        Retrieves the latest games in the Wavu Wank database.<br>
+        [Latest Games](https://wank.wavu.wiki/latest)
+      parameters:
+        - name: before
+          in: query
+          required: false
+          description: |
+            Collects rated games before this point in time (inclusive). Unix timestamp.<br>
+            Default: Latest rating in the database
+          schema:
+            type: integer
+            format: int64
+            example: 1706313600
+      responses:
+        '200':
+          description: Array of successfully retrieved games.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RankedGame'
+
+components:
+  schemas:
+    Replay:
+      type: object
+      description: A match record.
+      properties:
+        battle_at:
+          type: integer
+          format: int64
+          description: Unix timestamp of the match.
+
+        battle_type:
+          $ref: '#/components/schemas/BattleType'
+
+        game_version:
+          type: integer
+          description: Game version number.
+
+        p1_area_id:
+          type: integer
+          $ref: '#/components/schemas/Area'
+
+        p1_chara_id:
+          $ref: '#/components/schemas/CharacterId'
+
+        p1_lang:
+          type: string
+          description: Player one's language code.
+
+        p1_name:
+          type: string
+          description: Player one's current username.
+
+        p1_polaris_id:
+          type: string
+          description: Player one's Tekken server (Polaris) ID.
+
+        p1_power:
+          type: integer
+          format: int64
+          description: Player one's Tekken Power.
+
+        p1_rank:
+          $ref: '#/components/schemas/Rank'
+
+        p1_rating_before:
+          type: number
+          nullable: true
+          description: Player one's rating before the match.
+
+        p1_rating_change:
+          type: number
+          nullable: true
+          description: Player one's rating change.
+
+        p1_region_id:
+          $ref: '#/components/schemas/Region'
+
+        p1_rounds:
+          type: integer
+          description: Number of rounds won by player one.
+
+        p1_user_id:
+          type: integer
+          format: int64
+          description: Player one's Wavu Wank ID.
+
+        p2_area_id:
+          $ref: '#/components/schemas/Area'
+
+        p2_chara_id:
+          $ref: '#/components/schemas/CharacterId'
+
+        p2_lang:
+          type: string
+          description: Player two's language code.
+
+        p2_name:
+          type: string
+          description: Player two's current username.
+
+        p2_polaris_id:
+          type: string
+          description: Player two's Tekken server (Polaris) ID.
+
+        p2_power:
+          type: integer
+          format: int64
+          description: Player two's Tekken Power.
+
+        p2_rank:
+          $ref: '#/components/schemas/Rank'
+
+        p2_rating_before:
+          type: number
+          nullable: true
+          description: Player two's rating before the match.
+
+        p2_rating_change:
+          type: number
+          nullable: true
+          description: Player two's rating change.
+
+        p2_region_id:
+          $ref: '#/components/schemas/Region'
+
+        p2_rounds:
+          type: integer
+          description: Number of rounds won by player two.
+
+        p2_user_id:
+          type: integer
+          format: int64
+          description: Player two's Wavu Wank ID.
+
+        stage_id:
+          $ref: '#/components/schemas/Stage'
+
+        winner:
+          type: integer
+          description: Winning player (1 or 2).
+
+    RankedGame:
+      type: object
+      description: Details of a ranked match on Wavu Wank.
+      properties:
+        chara_id:
+          $ref: '#/components/schemas/CharacterId'
+        deviation:
+          type: number
+          format: double
+          example: 88.0269599836613
+        games:
+          type: integer
+          description: Number of this player's games logged in the Wavu Wank database.
+        last_seen:
+          type: integer
+          format: int64
+          description: Unix timestamp of this player's latest game.
+        name:
+          type: string
+        polaris_id:
+          type: string
+          description: Tekken server (Polaris) ID.
+        rating:
+          type: number
+          format: double
+          description: Player's skill rating.
+        user_id:
+          type: integer
+          format: int64
+          description: Wavu Wank ID.
+        volatility:
+          type: number
+          format: double
+          example: 0.0599780568349551
+
+    CharacterId:
+      type: integer
+      description: |
+        Incomplete list:<br>
+        0:  Paul<br>
+        1:  Law<br>
+        2:  King<br>
+        3:  Yoshimitsu<br>
+        4:  Hwoarang<br>
+        5:  Xiaoyu<br>
+        6:  Jin<br>
+        7:  Bryan<br>
+        8:  Kazuya<br>
+        9:  Steve<br>
+        10: Jack-8<br>
+        11: Asuka<br>
+        12: Devil Jin<br>
+        13: Feng<br>
+        14: Lili<br>
+        15: Dragunov<br>
+        16: Leo<br>
+        17: Lars<br>
+        18: Alisa<br>
+        19: Claudio<br>
+        20: Shaheen<br>
+        21: Nina<br>
+        22: Lee<br>
+        23: Kuma<br>
+        24: Panda<br>
+        28: Zafina<br>
+        29: Leroy<br>
+        32: Jun<br>
+        33: Reina<br>
+        34: Azucena<br>
+        35: Victor<br>
+        36: Raven<br>
+        38: Eddy<br>
+        39: Lidia<br>
+        40: Heihachi<br>
+        41: Clive
+
+    Region:
+      type: integer
+      description: |
+        0: Asia<br>
+        1: Middle East<br>
+        2: Oceania<br>
+        3: America<br>
+        4: Europe
+
+    Area:
+      type: integer
+      description: |
+        0: Asia<br>
+        1: Middle East<br>
+        2: Oceania<br>
+        3: America<br>
+        4: Europe<br>
+        5: Africa
+
+    Rank:
+      type: integer
+      description: |
+        0: Beginner<br>
+        1: 1st Dan<br>
+        2: 2nd Dan<br>
+        3: Fighter<br>
+        4: Strategist<br>
+        5: Combatant<br>
+        6: Brawler<br>
+        7: Ranger<br>
+        8: Cavalry<br>
+        9: Warrior<br>
+        10: Assailant<br>
+        11: Dominator<br>
+        12: Vanquisher<br>
+        13: Destroyer<br>
+        14: Eliminator<br>
+        15: Garyu<br>
+        16: Shinryu<br>
+        17: Tenryu<br>
+        18: Mighty Ruler<br>
+        19: Flame Ruler<br>
+        20: Battle Ruler<br>
+        21: Fujin<br>
+        22: Raijin<br>
+        23: Kishin<br>
+        24: Bushin<br>
+        25: Tekken King<br>
+        26: Tekken Emperor<br>
+        27: Tekken God<br>
+        28: Tekken God Supreme<br>
+        29: God of Destruction<br>
+        30: God of Destruction I<br>
+        31: God of Destruction II<br>
+        32: God of Destruction III<br>
+        33: God of Destruction IV<br>
+        34: God of Destruction V<br>
+        35: God of Destruction VI<br>
+        36: God of Destruction VII<br>
+        37: God of Destruction ∞
+
+    Stage:
+      type: integer
+      description: |
+        Incomplete list:<br>
+        100: Arena<br>
+        101: Arena Underground<br>
+        200: Urban Square<br>
+        201: Urban Square Evening<br>
+        300: Yakushima<br>
+        400: Coliseum of Fate<br>
+        500: Rebel Hangar<br>
+        700: Fallen Destiny<br>
+        900: Descent into Subconscious<br>
+        1000: Sanctum<br>
+        1100: Into the Stratosphere<br>
+        1200: Ortiz Farm<br>
+        1300: Celebration On The Seine<br>
+        1400: Secluded Training Ground<br>
+        1500: Elegant Palace<br>
+        1600: Midnight Siege
+    
+    BattleType:
+      type: integer
+      description: |
+        1: Quick Match<br>
+        2: Ranked Match<br>
+        3: Group Match<br>
+        4: Player Match
