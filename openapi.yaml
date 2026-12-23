@@ -5,7 +5,7 @@ info:
   title: Wavu Wank API
   description: |
     API documentation for the Tekken ranking website [Wavu Wank](https://wank.wavu.wiki/).<br><br>
-    <b>Disclaimer:</b> This page is unofficial documentation created for portfolio purposes. This page is not affiliated with Wavu Wank.
+    <b>Disclaimer:</b> This page is unofficial documentation created for portfolio purposes. It is not affiliated with Wavu Wank.
   version: 1.0.0
 
 tags:
